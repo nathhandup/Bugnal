@@ -1,0 +1,16 @@
+
+QToolBar {
+    border: 2px solid #000000;
+    border-radius: 4px;
+    background-color: #054531;
+}
+
+QMenuBar {
+    border-bottom: 1px solid #000000;
+    background-color: #381b01;
+}
+
+QMenu {
+    border: 2px solid #000000;
+    background-color: #331b03;
+}
