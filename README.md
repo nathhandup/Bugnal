@@ -1,4 +1,4 @@
-﻿# Music Journal
+﻿# Bugnal
 
 Terminal program used to keep track of artists you've listened to, 
 and which albums you've listened to in their discography.
