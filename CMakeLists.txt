@@ -49,11 +49,15 @@ pybind11_add_module(music_journal
     bindings/binding_artist.cpp
     bindings/binding_linkedList.cpp
     bindings/binding_dLinkedList.cpp
+    bindings/binding_saveFeatures.cpp 
+    bindings/binding_loadFeatures.cpp 
 
     src/albums.cpp
     src/artist.cpp
     src/dLinkedList.cpp
     src/linkedList.cpp
+    src/loadFeatures.cpp 
+    src/saveFeatures.cpp
 )
 
 target_include_directories(music_journal PRIVATE

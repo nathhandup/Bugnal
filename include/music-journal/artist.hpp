@@ -24,20 +24,26 @@ public:
     ~Artist();
     // Adds line as a name of Artist struct
     bool addName(const std::string line);
-    // the description was modified.
+    // Modifies description, returns t/f if modified
     bool addDescription(std::string line);
-    // sets description for artist. Returns 0 if modification was identical to current, and 1 if
     // returns name of Artist
-    std::string getName(void);
+    const std::string& getName(void) const;
+    // return description of Artist
+    const std::string& getDescription(void) const;
+    // return score
+    const int& getScore(void) const;
     // does Artist have this name?
-    bool equal(const std::string line);
+    bool equal(const std::string line) const;
     // determines if Artist A (given artist) belongs before artist B
     // alphabetically. returns true or false
-    bool before(const Artist& B);
+    bool before(const Artist& B) const;
     // returns Albums class of Artist
-    Albums getAlbums();
+    Albums& getAlbums();
+    const Albums& getAlbums() const;
     // adds line as album name to ArtistInfo struct
     bool addAlbum(const std::string line);
+    // add score, returns true if modified false if the same score was present
+    bool addScore(const int i);
     // remove album
     bool removeAlbum(const std::string line);
 };

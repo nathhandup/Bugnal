@@ -2,14 +2,15 @@
 #include "saveFeatures.hpp"
 #include "linkedList.hpp"
 #include "artist.hpp"
-/*
 
-gotta revamp this now that i've created different classes. there should be a function to
-save for every class, and load for every class. should be way more freaking abstract
+bool saveInt(const int& i, std::ofstream& out) {
+    out.write(reinterpret_cast<const char*>(&i), sizeof(i));
+    return static_cast<bool>(out);
+}
 
 bool saveString(const std::string& s, std::ofstream& out) {
-    size_t size = s.size();
-    out.write(reinterpret_cast<const char*>(&size), sizeof(size));
+    size_t size = s.size(); // length in bytes
+    out.write(reinterpret_cast<const char*>(&size), sizeof(size)); // write length
     out.write(s.data(), size);
     return static_cast<bool>(out);
 }
@@ -18,97 +19,63 @@ bool saveVectorOfStrings(const std::vector<std::string>& v, std::ofstream& out) 
     size_t vector_length = v.size();
     out.write(reinterpret_cast<const char*>(&vector_length), sizeof(vector_length));
     for(int i = 0; i < (int)vector_length; i++) {
-        saveString(v[i], out);
+        if(!saveString(v[i], out)) { return false; }
     }
     return static_cast<bool>(out);
 }
 
-bool saveList(struct LinkedList* list) {
+bool saveAlbums(const Albums& a, std::ofstream& out) {
+    const auto& list = a.getAlbums();
+
+    int size = static_cast<int>(list.size());
+    if (!saveInt(size, out)) {
+        return false;
+    }
+    for (const auto& album : list) {
+        if (!saveString(album.name, out)) {
+            return false;
+        }
+        if (!saveString(album.description, out)) {
+            return false;
+        }
+        if (!saveInt(album.score, out)) {
+            return false;
+        }
+    }
+    return static_cast<bool>(out);
+}
+
+bool saveArtist(const Artist& a, std::ofstream& out) {
+    if (!saveString(a.getName(), out)) {
+        return false;
+    }
+    if (!saveString(a.getDescription(), out)) {
+        return false;
+    }
+    if (!saveAlbums(a.getAlbums(), out)) {
+        return false;
+    }
+    if (!saveInt(a.getScore(), out)) {
+        return false;
+    }
+    return static_cast<bool>(out);
+}
+
+bool saveList(LinkedList* list) {
     std::ofstream out("file.dat", std::ios::binary);
     if(!out) return 0;
 
-    struct Node* iterator = list->head;
-    size_t length = 0;
-    while (iterator) {
-        length++;
-        iterator = iterator->next;
+    if (!saveInt(list->size, out)) {
+        return false;
     }
-    out.write(reinterpret_cast<const char*>(&length), sizeof(length));
 
-    iterator = list->head;
-    for(int i = 0; i < static_cast<int>(length); i++) {
-        Artist* a = iterator->data;
-        saveString(a->name, out);
-        saveVectorOfStrings(a->albums(), out);
+    Node* iterator = list->head;
+    for(int i = 0; i < static_cast<int>(list->size); i++) {
+        if (!saveArtist(*(iterator->data), out)) {
+            return false;
+        }
         iterator = iterator->next;
     }
+
     return static_cast<bool>(out);
 }
-
-bool loadString(std::string& s, std::ifstream& in) {
-    size_t size;
-    in.read(reinterpret_cast<char*>(&size), sizeof(size));
-
-    s.resize(size);
-    in.read(&s[0], size);
-
-    return static_cast<bool>(in);
-}
-
-bool loadVectorOfStrings(std::vector<std::string>& v, std::ifstream& in) {
-    size_t length;
-    in.read(reinterpret_cast<char*>(&length), sizeof(length));
-    
-    v.resize(length);
-
-    for (size_t i = 0; i < length; i++) {
-        loadString(v[i], in);
-    }
-
-    return static_cast<bool>(in);
-}
-
-LinkedList* loadList() {
-    std::ifstream in("file.dat", std::ios::binary);
-    if (!in) {
-        LinkedList* list = new LinkedList;
-        return list;
-    }
-
-    // Create the list
-    LinkedList* list = new LinkedList;
-    list->head = nullptr;
-
-    size_t length;
-    in.read(reinterpret_cast<char*>(&length), sizeof(length));
-
-    // Empty list case
-    if (length == 0)
-        return list;
-
-    Node* prev = nullptr;
-
-    for (size_t i = 0; i < length; i++) {
-
-        // Allocate one node and its payload
-        struct Node* node = new Node(NULL);
-        node->data = new Artist;
-        node->next = nullptr;
-
-        // Load fields
-        loadString(node->data->name, in);
-        loadVectorOfStrings(node->data->album, in);
-
-        // Insert node into list
-        if (list->head == nullptr) {
-            list->head = node;
-        } else {
-            prev->next = node;
-        }
-
-        prev = node;
-    }
-
-    return list;
-}
-*/

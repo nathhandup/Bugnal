@@ -13,7 +13,7 @@ void bind_artist(py::module_& m) {
         .def("get_name", &Artist::getName)
         .def("equal", &Artist::equal)
         .def("before", &Artist::before)
-        .def("get_albums", &Artist::getAlbums)
+        .def("get_albums", py::overload_cast<>(&Artist::getAlbums))
         .def("add_album", &Artist::addAlbum)
         .def("remove_album", &Artist::removeAlbum);
 }

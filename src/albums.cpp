@@ -1,6 +1,6 @@
 #include "albums.hpp"
 
-Albums::Albums(void) : albums(), size(0) {}
+Albums::Albums(void) : albums() {}
 
 Albums::~Albums(void) {}
 
@@ -11,6 +11,10 @@ int Albums::findAlbum(std::string name) {
         inc += 1;
     }
     return -1;
+}
+
+const std::vector<Album>& Albums::getAlbums(void) const {
+    return albums;
 }
 
 bool Albums::addAlbum(std::string name) {

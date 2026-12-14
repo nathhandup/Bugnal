@@ -4,7 +4,7 @@
 
 /* Node structure for linked list of ArtistInfo structures */
 struct Node {
-    // artist name and vector of albums
+    // artist 
     Artist* data;
     // next node
     Node* next;

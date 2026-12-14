@@ -26,7 +26,7 @@ bool Artist::removeAlbum(const std::string line) {
     return albums.removeAlbum(line);
 }   
 
-bool Artist::equal(const std::string line) {
+bool Artist::equal(const std::string line) const{
     if(name == "") { 
         std::cerr << "Error in equal: No name to compare\n";
         return -1;
@@ -37,15 +37,19 @@ bool Artist::equal(const std::string line) {
     return 0;
 }
 
-std::string Artist::getName(void) {
+const std::string& Artist::getName(void) const{
     return name;
 }
 
-Albums Artist::getAlbums(void) {
+Albums& Artist::getAlbums(void) {
     return albums;
 }
 
-bool Artist::before(const Artist& B) {
+const Albums& Artist::getAlbums() const {
+    return albums;
+}
+
+bool Artist::before(const Artist& B) const{
     if (name == "") return true;     // treat null as "before" anything
     if (B.name == "") return false;    // nothing comes before null
     return name < B.name;
@@ -54,4 +58,18 @@ bool Artist::before(const Artist& B) {
 bool Artist::addDescription(std::string line) {
     description = line;
     return true;
+}
+
+const std::string& Artist::getDescription(void) const {
+    return description;
+}
+
+bool Artist::addScore(const int i) {
+    int temp = score;
+    score = i;
+    return temp == i;
+}
+
+const int& Artist::getScore(void) const {
+    return score;
 }
