@@ -7,17 +7,12 @@ bool loadInt(int& i, std::ifstream& in) {
 
 bool loadString(std::string& s, std::ifstream& in) {
     size_t size;
-
     in.read(reinterpret_cast<char*>(&size), sizeof(size));
-
-    if (!in) {
+    if (!in || size > 10000) {
         return false;
     }
-
     s.resize(size);
-
     in.read(s.data(), size);
-
     return static_cast<bool>(in);
 }
 

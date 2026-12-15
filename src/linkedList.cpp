@@ -55,26 +55,6 @@ bool LinkedList::addData(Artist* value) {
     return 1;
 }
 
-// current does nothing. lol again
-void LinkedList::printList() const {
-    /*
-    Node* current = head;
-    if(!head || !head->data) {
-        std::cout << "\n";
-        std::cerr << "Error with LinkedList::printList(): List is null\n";
-        std::cout << "\n";
-        return;
-    } 
-    std::cout << "\n";
-    std::cout << "|-----------------------------------|\n";
-    while (current && current->data) {
-        current->data->printArtist();
-        current = current->next;
-    }
-    std::cout << "\n";
-    */
-}
-
 bool LinkedList::removeData(std::string value) {
     if (!head) {
         std::cerr << "Error with LinkedList::removeData(): Head is null\n";
@@ -114,4 +94,38 @@ struct Artist* LinkedList::pullData (std::string value) {
     }
     std::cerr << "Error in LinkedList::pullData(): Could not find specified\n";
     return NULL;
+}
+
+struct Artist* LinkedList::getArtist(int index) {
+    Node* iterator = head;
+    if (index >= size || size == 0 || index < 0) { return nullptr; }
+    while (index > 0) {
+        iterator = iterator->next;
+        index -= 1;
+    }
+    return iterator->data;
+}
+
+int LinkedList::getSize(void) {
+    return size;
+}
+
+// current does nothing. lol again
+void LinkedList::printList() const {
+    /*
+    Node* current = head;
+    if(!head || !head->data) {
+        std::cout << "\n";
+        std::cerr << "Error with LinkedList::printList(): List is null\n";
+        std::cout << "\n";
+        return;
+    } 
+    std::cout << "\n";
+    std::cout << "|-----------------------------------|\n";
+    while (current && current->data) {
+        current->data->printArtist();
+        current = current->next;
+    }
+    std::cout << "\n";
+    */
 }

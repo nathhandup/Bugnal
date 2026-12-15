@@ -1,6 +1,6 @@
 /*******************************************************************
- * File Name   : music-journal
- * Description : c++ terminal music journal
+ * File Name   : main
+ * Description : 
  * Author      : nathhandup
  *******************************************************************/
 
@@ -16,16 +16,10 @@
 #include "artist.hpp"
 #include "linkedList.hpp"
 #include "saveFeatures.hpp"
+#include "loadFeatures.hpp"
 #include "terminalHelpers.hpp"
 #include "dLinkedList.hpp"
 
 int main(void) {
-    /* Load list from .bin file */
-    //LinkedList* list = loadList();
-    // Test shell
-    //testShell(list);
-    /* Save list to .bin file then remove from heap */
-    //saveList(list);
-    //delete list;
     return 0;
 }

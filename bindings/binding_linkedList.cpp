@@ -19,5 +19,7 @@ void bind_linkedList(py::module_& m) {
         .def("add_data", &LinkedList::addData)
         .def("print_list", &LinkedList::printList)
         .def("remove_data", &LinkedList::removeData)
-        .def("pull_data", &LinkedList::pullData);
+        .def("pull_data", &LinkedList::pullData)
+        .def("get_artist", &LinkedList::getArtist)
+        .def("get_size", &LinkedList::getSize);
 }

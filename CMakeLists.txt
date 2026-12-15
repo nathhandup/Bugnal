@@ -84,3 +84,12 @@ else()
         -Wall -Wextra -Wpedantic -Werror -O0
     )
 endif()
+
+#build
+#cmake --build build --parallel
+
+#build c++ exec
+#cmake --build build --target export --parallel
+
+#build python module
+#cmake --build build --target music_journal --parallel

@@ -25,12 +25,16 @@ public:
     ~LinkedList();
     // Pushes value to linked list and preserves ordering
     bool addData(Artist* value);
-    // Prints entire linked list
-    void printList() const;
     // Removes value and returns true if successful, false otherwise
     bool removeData(std::string value);
     // Pulls data that matches value, returns null if not found
     struct Artist* pullData(std::string value);
+    // gets artist at given index, must be < size value of class
+    struct Artist* getArtist(int index);
+    // get size
+    int getSize(void);
+    // Prints entire linked list
+    void printList() const;
 };
 
 #endif

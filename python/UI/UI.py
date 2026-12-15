@@ -11,40 +11,51 @@ from PySide6.QtWidgets import (
     QLabel,
     QLineEdit,
     QStatusBar,
-    QToolBar
+    QToolBar,
+    QInputDialog
 )
 from PySide6.QtCore import Qt, Signal, Slot, QSize
 from PySide6.QtGui import QIcon, QFont, QKeySequence, QAction
 
+from setup import loadFile
+import music_journal
+
 class MainWindow(QMainWindow):
-    def __init__(self):
+    def __init__(self, data):
         # inheritence
         super().__init__()
         # setting veriables
         self.setWindowTitle('Bugnal')
         self.centralContainer = QWidget()
         self.centralLayout = QVBoxLayout(self.centralContainer)
-        self.vertToolBar = self.vertToolBarSetup()
-        self.horizToolBar = self.horizToolBarSetup()
-        self.menuBar = self.menuSetup()
-        self.listWidget = QListWidget()
-        
         self.centralLayout.setContentsMargins(0, 0, 0, 0)
         self.centralLayout.setSpacing(0)
-
+        self.menuBar = self.menuSetup()
+        self.vertToolBar = self.vertToolBarSetup()
+        self.horizToolBar = self.horizToolBarSetup()
         self.centralLayout.addWidget(self.horizToolBar)
+        self.listWidget = QListWidget()
 
+        outcome = loadFile(data)
+        self.data = data
 
-        items = [f"Entry {i}" for i in range(1, 31)]
-        self.listWidget.addItems(items)
+        self.refreshList()
+
         self.listWidget.currentTextChanged.connect(self.toolBarBugClicked)
         self.centralLayout.addWidget(self.listWidget)
 
         self.centralContainer.setLayout(self.centralLayout)
-
         self.setCentralWidget(self.centralContainer)
 
+    def refreshList(self):
+        items = []
+        # gather artists 
+        for i in range(self.data.get_size()):
+            artist = self.data.get_artist(i)
 
+            if artist is not None:
+                items.append(artist.get_name())
+        self.listWidget.addItems(items)
 
     # sets up menu. returns menu
     def menuSetup(self):
@@ -118,7 +129,7 @@ class MainWindow(QMainWindow):
         # Add new artist to journal
         addArtistAction = QAction(QIcon(bread_icon_path), "Add Artist", self)
         addArtistAction.setStatusTip("Add new artist")
-        addArtistAction.triggered.connect(self.toolBarBugClicked)
+        addArtistAction.triggered.connect(self.prompt("Add Artist", "Please enter artist name", self.refreshList, None))
         toolBar.addAction(addArtistAction)
 
         # Add new album to journal
@@ -144,6 +155,12 @@ class MainWindow(QMainWindow):
     # dumb print function
     def toolBarBugClicked(self, s):
         print("Always bet on bug:", s)
+
+    def prompt(self, title, question, on_complete=lambda: None, add_data=lambda: None):
+        text, ok = QInputDialog.getText(self, title, question)
+        add_data(text)
+        on_complete()
+        print(ok)
 
 
 
