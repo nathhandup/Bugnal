@@ -24,13 +24,13 @@ public:
     // Deconstructor
     ~LinkedList();
     // Pushes value to linked list and preserves ordering
-    bool addData(Artist* value);
+    Artist* addArtist(std::string value);
     // Removes value and returns true if successful, false otherwise
-    bool removeData(std::string value);
+    bool removeArtist(std::string value);
     // Pulls data that matches value, returns null if not found
-    struct Artist* pullData(std::string value);
+    Artist* getArtist(std::string value);
     // gets artist at given index, must be < size value of class
-    struct Artist* getArtist(int index);
+    Artist* getArtistByIndex(int index);
     // get size
     int getSize(void);
     // Prints entire linked list

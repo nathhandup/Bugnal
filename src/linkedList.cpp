@@ -14,48 +14,54 @@ LinkedList::~LinkedList() {
     }
 }
 
-bool LinkedList::addData(Artist* value) {
-    if(!value) {
-        std::cerr << "Error with LinkedList::pushData(): Passed null\n";
+Artist* LinkedList::addArtist(std::string value) {
+    if(value == "") {
+        std::cerr << "Error with LinkedList::pushData(): Passed blank name\n";
         return 0;
     }
     // Case 1: empty list
     if (head == NULL) {
-        head = new Node(value);
+        Artist* temp = new Artist();
+        temp->addName(value);
+        head = new Node(temp);
         size += 1;
-        return 1;
+        return NULL;
     }
 
     // Case 2: new node should go before the head
-    if (value->before(*head->data)) {
-        if(value->getName() == head->data->getName()) {
+    if (value < head->data->getName()) {
+        if(value == head->data->getName()) {
             std::cerr << "Error in LinkedList::pushData(): Name Already Exits\n";
             return 0;
         }
-        Node* newNode = new Node(value);
+        Artist* temp = new Artist();
+        temp->addName(value);
+        Node* newNode = new Node(temp);
         newNode->next = head;
         head = newNode;
         size += 1;
-        return 1;
+        return temp;
     }
 
     // Case 3: find proper place to insert in the middle or at end
     Node* current = head;
-    while (current->next && !value->before(*current->next->data)) {
+    while (current->next && !(value < current->next->data->getName())) {
         current = current->next;
     }
-    if(value->getName() == current->data->getName()) {
+    if(value == current->data->getName()) {
         std::cerr << "Error in LinkedList::pushData(): Name Already Exits\n";
         return 0;
     }
-    Node* newNode = new Node(value);
+    Artist* temp = new Artist();
+    temp->addName(value);
+    Node* newNode = new Node(temp);
     newNode->next = current->next;
     current->next = newNode;
     size += 1;
-    return 1;
+    return temp;
 }
 
-bool LinkedList::removeData(std::string value) {
+bool LinkedList::removeArtist(std::string value) {
     if (!head) {
         std::cerr << "Error with LinkedList::removeData(): Head is null\n";
         return -1;
@@ -81,7 +87,7 @@ bool LinkedList::removeData(std::string value) {
     return false;
 }   
 
-struct Artist* LinkedList::pullData (std::string value) {
+Artist* LinkedList::getArtist (std::string value) {
     if(!head) {
         std::cerr << "Error in LinkedList::pullData(): Head Null\n";
     }
@@ -96,7 +102,7 @@ struct Artist* LinkedList::pullData (std::string value) {
     return NULL;
 }
 
-struct Artist* LinkedList::getArtist(int index) {
+Artist* LinkedList::getArtistByIndex(int index) {
     Node* iterator = head;
     if (index >= size || size == 0 || index < 0) { return nullptr; }
     while (index > 0) {

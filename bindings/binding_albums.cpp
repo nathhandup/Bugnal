@@ -23,5 +23,6 @@ void bind_albums(py::module_& m) {
         .def("add_album", &Albums::addAlbum)
         .def("remove_album", &Albums::removeAlbum)
         .def("add_description", &Albums::addDescription)
-        .def("add_score", &Albums::addScore);
+        .def("add_score", &Albums::addScore)
+        .def("get_albums", py::overload_cast<>(&Albums::getAlbums);
 }

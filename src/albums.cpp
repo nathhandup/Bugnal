@@ -13,23 +13,12 @@ int Albums::findAlbum(std::string name) {
     return -1;
 }
 
-const std::vector<Album>& Albums::getAlbums(void) const {
-    return albums;
-}
-
 bool Albums::addAlbum(std::string name) {
     int indexFound = findAlbum(name);
     if (indexFound >= 0) { return false; }
     struct Album A;
     A.name = name;
     albums.push_back(A);
-    return true;
-}
-
-bool Albums::removeAlbum(std::string name) {
-    int indexFound = findAlbum(name);
-    if (indexFound < 0) { return false; }
-    albums.erase(albums.begin() + indexFound);
     return true;
 }
 
@@ -48,3 +37,19 @@ bool Albums::addScore(std::string name, int s) {
     A.score = s;
     return true;
 }
+
+bool Albums::removeAlbum(std::string name) {
+    int indexFound = findAlbum(name);
+    if (indexFound < 0) { return false; }
+    albums.erase(albums.begin() + indexFound);
+    return true;
+}
+
+std::vector<Album>& Albums::getAlbums(void) {
+    return albums;
+}
+
+const std::vector<Album>& Albums::getAlbums(void) const {
+    return albums;
+}
+
