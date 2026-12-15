@@ -39,7 +39,7 @@ public:
     // false if album not found to remove, true if removed
     bool removeAlbum(std::string name);
     // returns vector of Albums
-    std::vector<Album>& Albums::getAlbums(void);
+    std::vector<Album>& getAlbums(void);
     const std::vector<Album>& getAlbums(void) const;
 };
 
