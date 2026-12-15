@@ -3,7 +3,7 @@
 #include "artist.hpp"
 #include "linkedList.hpp"
 
-LinkedList::LinkedList() : head(NULL), size(0) {}
+LinkedList::LinkedList() : head(nullptr), size(0) {}
 
 LinkedList::~LinkedList() {
     while(head) {
@@ -15,50 +15,47 @@ LinkedList::~LinkedList() {
 }
 
 Artist* LinkedList::addArtist(std::string value) {
-    if(value == "") {
-        std::cerr << "Error with LinkedList::pushData(): Passed blank name\n";
-        return 0;
+    if (value.empty()) {
+        std::cerr << "Error: Passed blank name\n";
+        return nullptr;
     }
-    // Case 1: empty list
-    if (head == NULL) {
-        Artist* temp = new Artist();
-        temp->addName(value);
-        head = new Node(temp);
-        size += 1;
-        return NULL;
-    }
-
-    // Case 2: new node should go before the head
-    if (value < head->data->getName()) {
-        if(value == head->data->getName()) {
-            std::cerr << "Error in LinkedList::pushData(): Name Already Exits\n";
-            return 0;
+    // duplicates, move to main loop instead of looping twice. this is 2n complexity
+    Node* current = head;
+    while (current) {
+        if (current->data->getName() == value) {
+            std::cerr << "Error: Name already exists\n";
+            return nullptr;
         }
-        Artist* temp = new Artist();
-        temp->addName(value);
-        Node* newNode = new Node(temp);
+        current = current->next;
+    }
+    Artist* temp = new Artist();
+    temp->addName(value);
+    Node* newNode = new Node(temp);
+    // empty list?
+    if (!head) {
+        head = newNode;
+        size += 1;
+        return temp;
+    }
+    // insert before head
+    else if (value < head->data->getName()) {
         newNode->next = head;
         head = newNode;
         size += 1;
         return temp;
     }
-
-    // Case 3: find proper place to insert in the middle or at end
-    Node* current = head;
-    while (current->next && !(value < current->next->data->getName())) {
-        current = current->next;
+    // insert at middle or end
+    else {
+        current = head;
+        while (current->next && current->next->data->getName() < value) {
+            current = current->next;
+        }
+        newNode->next = current->next;
+        current->next = newNode;
+        size += 1;
+        return temp;
     }
-    if(value == current->data->getName()) {
-        std::cerr << "Error in LinkedList::pushData(): Name Already Exits\n";
-        return 0;
-    }
-    Artist* temp = new Artist();
-    temp->addName(value);
-    Node* newNode = new Node(temp);
-    newNode->next = current->next;
-    current->next = newNode;
-    size += 1;
-    return temp;
+    return nullptr;
 }
 
 bool LinkedList::removeArtist(std::string value) {
@@ -88,28 +85,25 @@ bool LinkedList::removeArtist(std::string value) {
 }   
 
 Artist* LinkedList::getArtist (std::string value) {
-    if(!head) {
-        std::cerr << "Error in LinkedList::pullData(): Head Null\n";
-    }
     Node* current = head;
-    while(current) {
-        if(current->data->getName() == value) {
+    while (current) {
+        if (current->data->getName() == value) {
             return current->data;
         }
         current = current->next;
     }
-    std::cerr << "Error in LinkedList::pullData(): Could not find specified\n";
-    return NULL;
+    return nullptr;
 }
 
 Artist* LinkedList::getArtistByIndex(int index) {
-    Node* iterator = head;
-    if (index >= size || size == 0 || index < 0) { return nullptr; }
-    while (index > 0) {
-        iterator = iterator->next;
-        index -= 1;
+    if (index < 0 || index >= size) {
+        return nullptr;
     }
-    return iterator->data;
+    Node* current = head;
+    for (int i = 0; i < index; i++) {
+        current = current->next;
+    }
+    return current->data;
 }
 
 int LinkedList::getSize(void) {

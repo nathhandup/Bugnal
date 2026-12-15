@@ -16,10 +16,14 @@ void bind_linkedList(py::module_& m) {
         .def_readwrite("next", &Node::next);
     py::class_<LinkedList>(m, "LinkedList")
         .def(py::init<>())
-        .def("add_artist", &LinkedList::addArtist)
+        .def("add_artist", &LinkedList::addArtist,
+            py::return_value_policy::reference_internal
+        )
         .def("print_list", &LinkedList::printList)
         .def("remove_artist", &LinkedList::removeArtist)
         .def("get_artist", &LinkedList::getArtist)
-        .def("get_artist_by_index", &LinkedList::getArtistByIndex)
+        .def("get_artist_by_index", &LinkedList::getArtistByIndex,
+            py::return_value_policy::reference_internal
+        )
         .def("get_size", &LinkedList::getSize);
 }
