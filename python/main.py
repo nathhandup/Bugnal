@@ -25,9 +25,9 @@ from UI import MainWindow
 
 app = QApplication() 
 loadStylesheet(app, "style.qss")
-list = LinkedList()
-window = MainWindow(list)
+l = LinkedList()
+window = MainWindow(l)
 window.show()
 app.exec()
 
-saveFile(list)
+saveFile(l)

@@ -34,15 +34,14 @@ def loadStylesheet(app: QApplication, filename: str):
         app.setStyleSheet(qss_path.read_text(encoding="utf-8"))
 
 # Loads list from file.dat into list
-def loadFile(list):
-    list = music_journal.LinkedList()
+def loadFile(l):
     file_path = Path("file.dat")
 
     if file_path.is_file() and file_path.stat().st_size == 0:
         print("The binary file is empty")
         return False
 
-    outcome = music_journal.loadList(list)
+    outcome = music_journal.loadList(l)
     if outcome is not True:
         print("Not loaded.")
         return False
@@ -51,8 +50,8 @@ def loadFile(list):
     return True
 
 # Saves list to file.dat
-def saveFile(list):
-    outcome = music_journal.saveList(list)
+def saveFile(l):
+    outcome = music_journal.saveList(l)
     if outcome is not True:
         print("Not saved.")
         return False

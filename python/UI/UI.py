@@ -24,20 +24,27 @@ class MainWindow(QMainWindow):
     def __init__(self, data):
         # inheritence
         super().__init__()
+        # load file
+        self.data = data
+        outcome = loadFile(data)
         # setting veriables
         self.setWindowTitle('Bugnal')
+        # central container
         self.centralContainer = QWidget()
+        # central layout setup
         self.centralLayout = QVBoxLayout(self.centralContainer)
         self.centralLayout.setContentsMargins(0, 0, 0, 0)
         self.centralLayout.setSpacing(0)
-        self.menuBar = self.menuSetup()
-        self.vertToolBar = self.vertToolBarSetup()
-        self.horizToolBar = self.horizToolBarSetup()
-        self.centralLayout.addWidget(self.horizToolBar)
+        # list widget created, contained in central container
         self.listWidget = QListWidget()
-
-        outcome = loadFile(data)
-        self.data = data
+        # menu bar setup
+        self.menuBar = self.menuSetup()
+        # vert tool bar setup
+        self.vertToolBar = self.vertToolBarSetup()
+        # horiz tool bar setup
+        self.horizToolBar = self.horizToolBarSetup()
+        # add horiz tool bar to central layout
+        self.centralLayout.addWidget(self.horizToolBar)
 
         self.refreshList()
 
@@ -48,14 +55,18 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(self.centralContainer)
 
     def refreshList(self):
-        items = []
-        # gather artists 
+        self.listWidget.clear()
+        print("Linked list size:", self.data.get_size())
         for i in range(self.data.get_size()):
-            artist = self.data.get_artist(i)
+            print("Getting artist at index:", i)
 
+            artist = self.data.get_artist_by_index(i)
+            print("Artist object:", artist)
             if artist is not None:
-                items.append(artist.get_name())
-        self.listWidget.addItems(items)
+                print("Getting artist name...")
+                name = artist.get_name()
+                print("Artist name:", name)
+                self.listWidget.addItem(name)
 
     # sets up menu. returns menu
     def menuSetup(self):
@@ -129,7 +140,14 @@ class MainWindow(QMainWindow):
         # Add new artist to journal
         addArtistAction = QAction(QIcon(bread_icon_path), "Add Artist", self)
         addArtistAction.setStatusTip("Add new artist")
-        addArtistAction.triggered.connect(self.prompt("Add Artist", "Please enter artist name", self.refreshList, None))
+        addArtistAction.triggered.connect(
+            lambda: self.prompt(
+            "Add Artist",
+            "Please enter artist name",
+            self.refreshList,
+            lambda name: self.data.add_artist(name)
+            )
+        )
         toolBar.addAction(addArtistAction)
 
         # Add new album to journal
@@ -156,11 +174,13 @@ class MainWindow(QMainWindow):
     def toolBarBugClicked(self, s):
         print("Always bet on bug:", s)
 
-    def prompt(self, title, question, on_complete=lambda: None, add_data=lambda: None):
+    def prompt(self, title, question, on_complete=lambda: None, add_data=lambda text: None):
         text, ok = QInputDialog.getText(self, title, question)
-        add_data(text)
-        on_complete()
         print(ok)
+        print(text)
+        if ok and text.strip():
+            add_data(text.strip())
+            on_complete()
 
 
 
